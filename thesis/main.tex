@@ -1,0 +1,86 @@
+%% ============================================================
+%% BL22204002 – Thesis Revised Version
+%% Title: Dynamic Digital Capabilities, Technological Absorptive
+%%        Capacity, Organizational Culture, and Eco-Innovation:
+%%        Evidence from Chinese Manufacturing Enterprises
+%% ============================================================
+\documentclass[12pt, a4paper, oneside]{book}
+
+% ---------- packages ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{placeins}       % \FloatBarrier – fixes Figure 4.1 title page-span (Issue 4a)
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{rotating}
+
+\onehalfspacing
+
+% ---------- custom colours ----------
+\definecolor{darkblue}{RGB}{0,51,102}
+\definecolor{midblue}{RGB}{70,130,180}
+\definecolor{lightblue}{RGB}{173,216,230}
+\definecolor{darkgreen}{RGB}{0,100,0}
+\definecolor{midgreen}{RGB}{60,160,60}
+\definecolor{amber}{RGB}{255,176,0}
+
+% ---------- hyperref setup ----------
+\hypersetup{
+  colorlinks=true,
+  linkcolor=darkblue,
+  citecolor=darkblue,
+  urlcolor=darkblue,
+  pdftitle={Dynamic Digital Capabilities and Eco-Innovation},
+  pdfauthor={BL22204002}
+}
+
+\begin{document}
+
+% ============================================================
+%  FRONT MATTER
+% ============================================================
+\frontmatter
+\input{chapters/titlepage}
+\tableofcontents
+\listoffigures
+\listoftables
+
+% ============================================================
+%  MAIN MATTER
+% ============================================================
+\mainmatter
+\input{chapters/chapter1}
+\input{chapters/chapter2}
+\input{chapters/chapter3}
+\input{chapters/chapter4}
+\input{chapters/chapter5}
+\input{chapters/chapter6}
+\input{chapters/chapter7}
+
+% ============================================================
+%  BACK MATTER
+% ============================================================
+\backmatter
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\end{document}

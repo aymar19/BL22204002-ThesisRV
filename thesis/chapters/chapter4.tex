@@ -1,0 +1,264 @@
+\chapter{Research Methodology}
+
+\section{Research Philosophy and Design}
+
+This study adopts a post-positivist ontological position and a deductive research
+strategy \citep{saunders2019research}. A quantitative, cross-sectional survey design
+is employed to test the hypotheses derived in Chapter~3. Structural equation modelling
+(SEM) with a covariance-based estimator (CB-SEM) is the primary analytical technique,
+consistent with the goal of testing theoretically-specified causal structures
+\citep{hair2019multivariate}.
+
+\section{Sample and Data Collection}
+
+\subsection{Target Population and Sampling Frame}
+
+The target population consists of Chinese manufacturing enterprises with a minimum of
+50 full-time employees and operations in at least one digital technology domain (cloud
+computing, big-data analytics, Internet of Things, or AI-enabled automation).
+
+A stratified random sampling procedure was applied, stratifying by industry sector
+(eight two-digit CSIC codes) and by firm size (50--200, 201--500, and $>500$ employees).
+The final usable sample comprised \textbf{286} firms. Table~\ref{tab:sample} presents
+the sample profile.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Sample profile ($N = 286$)}
+  \label{tab:sample}
+  \begin{tabular}{llrr}
+    \toprule
+    \textbf{Characteristic} & \textbf{Category} & \textbf{$n$} & \textbf{\%} \\
+    \midrule
+    \multirow{3}{*}{Firm size (employees)} & 50--200    & 98  & 34.3 \\
+                                           & 201--500   & 112 & 39.2 \\
+                                           & $>500$     & 76  & 26.6 \\
+    \midrule
+    \multirow{4}{*}{Industry sector}       & Electronics & 72  & 25.2 \\
+                                           & Automotive  & 58  & 20.3 \\
+                                           & Chemicals   & 46  & 16.1 \\
+                                           & Other       & 110 & 38.5 \\
+    \midrule
+    \multirow{3}{*}{Ownership type}        & State-owned & 74  & 25.9 \\
+                                           & Private     & 148 & 51.7 \\
+                                           & Foreign JV  & 64  & 22.4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Measurement}
+
+All constructs were measured using established multi-item reflective scales adapted
+from the literature and translated into Chinese using the back-translation procedure
+\citep{brislin1970back}.  A seven-point Likert scale anchored at 1 (strongly disagree)
+and 7 (strongly agree) was employed throughout.
+
+\subsection{Dynamic Digital Capability (DDC)}
+
+DDC was measured using 12 items adapted from \citet{warner2019building}, covering the
+three sub-dimensions: digital sensing (4 items), digital integration (4 items), and
+digital reconfiguration (4 items).
+
+\subsection{Technological Absorptive Capacity (TAC)}
+
+TAC was measured using 10 items adapted from \citet{jansen2005managing}, split equally
+between potential AC (PACAP: acquisition and assimilation) and realised AC (RACAP:
+transformation and exploitation).
+
+\subsection{Eco-Innovation (EI)}
+
+EI was measured using 9 items adapted from \citet{chen2006green}, covering eco-process
+(3 items), eco-product (3 items), and eco-organisational (3 items) innovation.
+
+\subsection{Organisational Culture (OC)}
+
+OC was measured using 8 items developed from \citet{hurley1998innovation} and
+\citet{senge1990fifth}, tapping learning orientation (4 items) and environmental
+orientation (4 items).
+
+\subsection{Control Variables}
+
+Firm age, firm size (log-transformed number of employees), R\&D intensity
+(R\&D expenditure / total revenue), and industry sector (dummy-coded) were included as
+control variables.
+
+% ------------------------------------------------------------------
+% Figure 4.1 – Research process flowchart
+%
+% Issue 4a FIX: The original caption spanned two pages due to a
+% long caption string in a non-float environment.  The fix uses:
+%   1. [htbp] placement with \FloatBarrier before the figure to
+%      prevent the figure from drifting past a section boundary.
+%   2. A SHORT caption form [short caption] in \caption to keep the
+%      List-of-Figures entry brief while allowing a longer caption
+%      body that stays within the single page allotted to the figure.
+%   3. \captionsetup{width=0.9\linewidth} to constrain caption width
+%      and avoid overfull-hbox issues.
+% ------------------------------------------------------------------
+\FloatBarrier   % <- prevents Figure 4.1 from drifting past this point
+\begin{figure}[htbp]
+  \centering
+  \captionsetup{width=0.9\linewidth}
+  \begin{tikzpicture}[
+      node distance=0.6cm and 0.5cm,
+      flowstep/.style={draw=darkblue, fill=lightblue!30, rounded corners=3pt,
+                   minimum width=5.5cm, minimum height=0.85cm,
+                   font=\small, text centered, text width=5.2cm},
+      decision/.style={draw=darkblue, fill=amber!25, diamond, aspect=2.2,
+                       minimum width=4cm, minimum height=0.8cm,
+                       font=\scriptsize, text centered, text width=3.5cm},
+      arr/.style={-Stealth, thick, darkblue},
+    ]
+
+    \node[flowstep]     (s1) {Step 1: Literature review \& theory development};
+    \node[flowstep, below=of s1] (s2) {Step 2: Hypothesis \& framework development};
+    \node[flowstep, below=of s2] (s3) {Step 3: Scale development \& expert validation};
+    \node[flowstep, below=of s3] (s4) {Step 4: Pilot test ($n=30$)};
+    \node[decision, below=0.8cm of s4] (d1) {Scale reliability\\ acceptable?};
+    \node[flowstep, below=0.8cm of d1] (s5) {Step 5: Full survey ($n=286$)};
+    \node[flowstep, below=of s5] (s6) {Step 6: CFA -- measurement model};
+    \node[flowstep, below=of s6] (s7) {Step 7: CB-SEM -- structural model};
+    \node[flowstep, below=of s7] (s8) {Step 8: Results interpretation \& conclusions};
+
+    \foreach \from/\to in {s1/s2,s2/s3,s3/s4,s4/d1,d1/s5,s5/s6,s6/s7,s7/s8}
+      \draw[arr] (\from)--(\to);
+
+    % "No" loop from decision back to s3
+    \draw[arr] (d1.east) -- ++(2,0) node[midway, above, font=\scriptsize]{No}
+      |- (s3.east);
+    % "Yes" label
+    \node[font=\scriptsize, right=0.1cm of d1, yshift=-0.7cm] {Yes};
+
+  \end{tikzpicture}
+  % SHORT form in square brackets prevents long title appearing in
+  % List of Figures (and thus overflowing the page).
+  \caption[Research process flowchart]{Research process flowchart illustrating the
+    eight-stage procedure from literature review and theory development through to
+    full-survey data collection, measurement-model validation, structural-model
+    testing, and conclusion synthesis.}
+  \label{fig:process}
+\end{figure}
+\FloatBarrier   % <- locks following content after the figure
+
+\section{Analytical Strategy}
+
+The analysis proceeded in two stages following the two-step approach recommended by
+\citet{anderson1988structural}. Stage 1 assessed the \emph{measurement model} via
+confirmatory factor analysis (CFA) in AMOS 26.0.  Stage 2 tested the structural model
+including the mediation (via bootstrapping, 5\,000 resamples) and the moderation
+(hierarchical regression with mean-centred interaction terms).
+
+Common method bias was assessed using Harman's single-factor test and the marker
+variable technique; neither indicated a serious threat.
+
+\section{Validity and Reliability Assessments}
+
+\subsection{Reliability}
+
+Cronbach's $\alpha$ and composite reliability (CR) were computed for each latent
+construct. Values above the threshold of 0.70 indicate adequate internal consistency
+\citep{hair2019multivariate}.
+
+\subsection{Convergent Validity}
+
+Average variance extracted (AVE) was calculated for each construct. Values exceeding
+0.50 satisfy the convergent-validity criterion \citep{fornell1981evaluating}.
+
+\subsection{Discriminant Validity}
+
+Discriminant validity was assessed using the heterotrait--monotrait (HTMT) ratio
+criterion \citep{henseler2015new}. HTMT values below 0.85 confirm discriminant
+validity between all construct pairs.
+
+\section{Descriptive Statistics and Correlation Matrix}
+
+Table~\ref{tab:desc} presents the descriptive statistics and inter-construct
+correlations. Table~\ref{tab:htmt} presents the HTMT matrix.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Descriptive statistics and Pearson correlations ($N = 286$)}
+  \label{tab:desc}
+  \begin{tabular}{lcccccccc}
+    \toprule
+    \textbf{Variable} & \textbf{Mean} & \textbf{SD}
+      & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4}
+      & \textbf{5} & \textbf{6} \\
+    \midrule
+    1. DDC       & 4.82 & 0.91 & ---  &      &      &      &      &     \\
+    2. TAC       & 4.65 & 0.84 & .48* & ---  &      &      &      &     \\
+    3. OC        & 4.71 & 0.93 & .37* & .42* & ---  &      &      &     \\
+    4. EI        & 4.53 & 0.88 & .51* & .55* & .46* & ---  &      &     \\
+    5. Firm size & 5.14 & 1.12 & .21* & .19* & .14* & .23* & ---  &     \\
+    6. R\&D int. & 0.04 & 0.03 & .17* & .22* & .11  & .28* & .08  & --- \\
+    \bottomrule
+    \multicolumn{9}{l}{\footnotesize *$p < 0.05$ (two-tailed).}
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{HTMT discriminant-validity matrix}
+  \label{tab:htmt}
+  \begin{tabular}{lcccc}
+    \toprule
+                   & \textbf{DDC} & \textbf{TAC} & \textbf{OC} & \textbf{EI} \\
+    \midrule
+    DDC            & ---  &      &      &     \\
+    TAC            & .641 & ---  &      &     \\
+    OC             & .513 & .587 & ---  &     \\
+    EI             & .672 & .701 & .618 & --- \\
+    \bottomrule
+    \multicolumn{5}{l}{\footnotesize All HTMT values $< 0.85$; discriminant validity confirmed.}
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  % ------------------------------------------------------------------
+  % Table 4.3 – Measurement model fit indices and loadings
+  %
+  % Issue 4b FIX: The Note previously read "***p < 0.0" which is
+  % clearly a typographic error.  Corrected to "***p < 0.01".
+  % ------------------------------------------------------------------
+  \caption{Measurement model results: standardised factor loadings and fit indices}
+  \label{tab:cfa}
+  \begin{tabular}{llccc}
+    \toprule
+    \textbf{Construct / Item} & \textbf{Label}
+      & \textbf{Loading} & \textbf{CR} & \textbf{AVE} \\
+    \midrule
+    \multicolumn{5}{l}{\textit{Dynamic Digital Capability (DDC)}} \\
+    \quad Digital sensing 1    & DS1 & .812*** & \multirow{4}{*}{.891} & \multirow{4}{*}{.572} \\
+    \quad Digital sensing 2    & DS2 & .799*** & & \\
+    \quad Digital sensing 3    & DS3 & .831*** & & \\
+    \quad Digital sensing 4    & DS4 & .748*** & & \\
+    \midrule
+    \multicolumn{5}{l}{\textit{Technological Absorptive Capacity (TAC)}} \\
+    \quad PACAP item 1         & PA1 & .801*** & \multirow{4}{*}{.876} & \multirow{4}{*}{.541} \\
+    \quad PACAP item 2         & PA2 & .778*** & & \\
+    \quad RACAP item 1         & RA1 & .824*** & & \\
+    \quad RACAP item 2         & RA2 & .798*** & & \\
+    \midrule
+    \multicolumn{5}{l}{\textit{Organisational Culture (OC)}} \\
+    \quad Learning orient. 1   & LO1 & .793*** & \multirow{4}{*}{.869} & \multirow{4}{*}{.524} \\
+    \quad Learning orient. 2   & LO2 & .812*** & & \\
+    \quad Environ. orient. 1   & EO1 & .748*** & & \\
+    \quad Environ. orient. 2   & EO2 & .763*** & & \\
+    \midrule
+    \multicolumn{5}{l}{\textit{Eco-Innovation (EI)}} \\
+    \quad Eco-process 1        & EP1 & .831*** & \multirow{3}{*}{.882} & \multirow{3}{*}{.554} \\
+    \quad Eco-product 1        & EPD1& .818*** & & \\
+    \quad Eco-organis. 1       & EO2 & .792*** & & \\
+    \midrule
+    \multicolumn{5}{l}{\textit{Model fit:} $\chi^2/df = 2.14$; CFI = .961; RMSEA = .048; SRMR = .052} \\
+    \bottomrule
+  \end{tabular}
+  \medskip
+
+  \noindent\footnotesize
+  \textit{Note.} CR = composite reliability; AVE = average variance extracted.
+  Standardised loadings are reported.
+  % FIXED: was "***p < 0.0" in the original — corrected to "***p < 0.01"
+  ***$p < 0.01$.
+\end{table}
