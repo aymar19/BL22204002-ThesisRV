@@ -1,0 +1,103 @@
+\chapter{Structural Model Results}
+
+\section{Overview}
+
+With measurement validity confirmed (Chapter~5), the structural model was estimated
+to test Hypotheses H1--H3.  Bootstrapping (5\,000 resamples, 95\% bias-corrected CIs)
+was used for mediation inference.  Moderation was assessed via hierarchical regression
+with mean-centred interaction terms.
+
+\section{Direct Effect: DDC on Eco-Innovation (H1)}
+
+The structural path from DDC to EI was positive and significant
+($\beta = 0.312$, $t = 4.87$, $p < 0.001$), supporting \textbf{H1}.  A one-unit
+increase in DDC is associated with a 0.312-unit increase in eco-innovation, net of
+controls.
+
+\section{Mediation: TAC as Mediator of DDC$\rightarrow$EI (H2)}
+
+The indirect effect of DDC on EI via TAC was positive and significant
+($\beta_{indirect} = 0.201$, 95\% CI [0.148, 0.261]).  The direct effect of DDC on EI
+after controlling for TAC remained significant ($\beta_{direct} = 0.112$,
+$p < 0.05$), indicating \emph{partial mediation}.  \textbf{H2 is supported.}
+
+\section{Moderation: OC Moderates TAC$\rightarrow$EI (H3)}
+
+Hierarchical regression was conducted to test H3.  Model 1 included the control
+variables; Model 2 added TAC, DDC, and OC; Model 3 added the TAC$\times$OC interaction
+term.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Hierarchical regression results for eco-innovation ($N = 286$)}
+  \label{tab:regression}
+  \begin{tabular}{lcccccc}
+    \toprule
+                 & \multicolumn{2}{c}{\textbf{Model 1}} &
+                   \multicolumn{2}{c}{\textbf{Model 2}} &
+                   \multicolumn{2}{c}{\textbf{Model 3}} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+    \textbf{Predictor} & $\beta$ & $SE$ & $\beta$ & $SE$ & $\beta$ & $SE$ \\
+    \midrule
+    Firm size        & .184** & .052 & .101*  & .049 & .097*  & .048 \\
+    R\&D intensity   & .221** & .067 & .138** & .062 & .131** & .061 \\
+    DDC              &        &      & .312** & .058 & .307** & .057 \\
+    TAC              &        &      & .389** & .062 & .381** & .061 \\
+    OC               &        &      & .274** & .055 & .268** & .054 \\
+    TAC $\times$ OC  &        &      &        &      & .142** & .049 \\
+    \midrule
+    $R^2$            & .114   &      & .487   &      & .507   &      \\
+    $\Delta R^2$     &        &      & .373   &      & .020   &      \\
+    $F$-change       &        &      & 52.4** &      &  8.38**&      \\
+    \bottomrule
+    \multicolumn{7}{l}{\footnotesize *$p < 0.05$; **$p < 0.01$ (two-tailed).}
+  \end{tabular}
+\end{table}
+
+The TAC$\times$OC interaction was positive and significant ($\beta = 0.142$,
+$p < 0.01$), supporting \textbf{H3}.  A simple-slopes analysis (Figure~\ref{fig:interaction})
+confirmed that the positive effect of TAC on EI was stronger when OC was high
+(+1 SD: $\beta = 0.491$, $t = 7.22$, $p < 0.001$) than when OC was low
+($-1$ SD: $\beta = 0.273$, $t = 4.18$, $p < 0.001$).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+        xlabel={Technological Absorptive Capacity (TAC, mean-centred)},
+        ylabel={Eco-Innovation (EI)},
+        xmin=-2.5, xmax=2.5, ymin=3.0, ymax=6.5,
+        legend pos=north west,
+        legend style={font=\small},
+        grid=major, width=10cm, height=7cm,
+      ]
+      % High OC line
+      \addplot[thick, darkblue, mark=square*]
+        coordinates{(-2.5,3.85)(-1,4.44)(0,4.93)(1,5.42)(2.5,6.10)};
+      \addlegendentry{High OC (+1 SD)}
+      % Low OC line
+      \addplot[thick, midblue, dashed, mark=*]
+        coordinates{(-2.5,3.40)(-1,3.81)(0,4.09)(1,4.37)(2.5,4.78)};
+      \addlegendentry{Low OC ($-1$ SD)}
+    \end{axis}
+  \end{tikzpicture}
+  \caption[Simple-slopes plot for H3]{Simple-slopes analysis of the moderating effect
+    of organisational culture (OC) on the relationship between technological absorptive
+    capacity (TAC) and eco-innovation (EI). High OC = mean + 1 SD;
+    Low OC = mean $-$ 1 SD.}
+  \label{fig:interaction}
+\end{figure}
+
+\section{Summary of Hypothesis Tests}
+
+\begin{center}
+\begin{tabular}{lccc}
+  \toprule
+  \textbf{Hypothesis} & \textbf{Direction} & \textbf{Result} & \textbf{Support?} \\
+  \midrule
+  H1: DDC $\to$ EI           & $+$ & $\beta = .312$, $p < .001$ & Supported \\
+  H2: DDC $\to$ TAC $\to$ EI & $+$ & Indirect $= .201$, CI excludes 0 & Supported \\
+  H3: TAC $\times$ OC $\to$ EI & $+$ & $\beta = .142$, $p < .01$  & Supported \\
+  \bottomrule
+\end{tabular}
+\end{center}

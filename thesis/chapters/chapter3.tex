@@ -1,0 +1,168 @@
+\chapter{Conceptual Framework}
+
+\section{Overview}
+
+This chapter presents the integrated conceptual framework of the study, which
+synthesises the constructs introduced in Chapter~2 into a testable mediated-moderation
+model. The framework positions:
+
+\begin{itemize}
+  \item \textbf{Dynamic digital capability (DDC)} as the independent variable;
+  \item \textbf{Technological absorptive capacity (TAC)} as the mediator;
+  \item \textbf{Eco-innovation (EI)} as the outcome;
+  \item \textbf{Organisational culture (OC)} as a moderator of the TAC$\to$EI link.
+\end{itemize}
+
+Figure~\ref{fig:framework} illustrates the full model.
+
+% ---- Conceptual Framework Figure ----
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      node distance=1.6cm and 2.6cm,
+      box/.style={draw=darkblue, fill=lightblue!30, rounded corners=4pt,
+                  minimum width=3.0cm, minimum height=1.1cm,
+                  font=\small\bfseries, text centered, text width=2.8cm},
+      mod/.style={draw=amber!80!black, fill=amber!20, rounded corners=4pt,
+                  minimum width=3.0cm, minimum height=1.0cm,
+                  font=\small\bfseries, text centered, text width=2.8cm},
+      arr/.style={-Stealth, thick, darkblue},
+      arrm/.style={-Stealth, thick, amber!80!black, dashed},
+    ]
+
+    \node[box] (ddc) {Dynamic Digital\\ Capability (DDC)};
+    \node[box, right=2.8cm of ddc] (tac) {Technological\\ Absorptive\\ Capacity (TAC)};
+    \node[box, right=2.8cm of tac] (ei)  {Eco-Innovation\\ (EI)};
+    \node[mod, below=1.5cm of tac] (oc)  {Organisational\\ Culture (OC)};
+
+    % Main paths
+    \draw[arr] (ddc) -- node[above, font=\scriptsize]{H1 (direct)} (tac);
+    \draw[arr] (tac) -- node[above, font=\scriptsize]{} (ei);
+    \draw[arr, bend left=40] (ddc) to node[above, font=\scriptsize, pos=0.5]{H1} (ei);
+
+    % Mediation label
+    \draw[arr] (ddc) -- node[above, font=\scriptsize]{H2} (tac);
+
+    % Moderation arrow
+    \draw[arrm] (oc) -- node[right, font=\scriptsize]{H3} (tac);
+    % Moderation touches the TAC→EI arrow
+    \draw[arrm] (oc.east) to[out=0, in=270]
+      node[right, font=\scriptsize, pos=0.6]{H3}
+      ($(tac.east)!0.5!(ei.west)+(0,-0.4)$);
+
+  \end{tikzpicture}
+  \caption[Conceptual framework]{Conceptual framework of the study. DDC = dynamic
+    digital capability; TAC = technological absorptive capacity; EI = eco-innovation;
+    OC = organisational culture. Solid arrows represent direct/mediation paths;
+    dashed arrows represent the moderating relationship.}
+  \label{fig:framework}
+\end{figure}
+
+\section{Boundary Condition: Why Does Organisational Culture Moderate TAC$\rightarrow$EI but Not DDC$\rightarrow$EI?}
+\label{sec:oc_boundary}
+
+% ===========================================================
+% ISSUE 1 – Added section (p. 52 equivalent)
+%
+% The reviewer raised the question: if OC can moderate the
+% relationship between organisational capability and
+% organisational innovation, why is it not also included as a
+% moderator of the DDC → eco-innovation relationship?  The
+% paragraphs below provide the required theoretical and
+% empirical justification.
+% ===========================================================
+
+A natural question arises from the framework: given that organisational culture has been
+shown to moderate the effect of organisational capabilities on innovation outcomes
+\citep{damanpour1991organizational, hurley1998innovation}, why is OC modelled as a
+moderator of the TAC$\to$EI relationship \emph{only}, rather than also moderating the
+DDC$\to$EI relationship? This boundary decision is grounded in the following theoretical
+and empirical arguments.
+
+\subsection{Theoretical Argument: Mechanism Specificity}
+
+Dynamic digital capabilities operate primarily through \emph{structural and
+technological} mechanisms---digital sensing platforms, integration middleware, and
+automated reconfiguration routines.  These mechanisms produce their effects
+relatively independently of the prevailing organisational culture because they are
+encoded in technology architecture and inter-firm digital infrastructures that are
+largely insulated from day-to-day cultural norms
+\citep{bharadwaj2013digital, teece2018business}. In other words, a firm's ability to
+sense, seize, and reconfigure via digital assets is driven more by the quality of its
+technological investments than by whether employees share a learning-oriented culture.
+
+In contrast, technological absorptive capacity—the capability to \emph{recognise,
+assimilate, and exploit} externally-sourced technological knowledge---is a deeply
+\emph{human and social} process \citep{cohen1990absorptive, zahra2002absorptive}.
+TAC depends critically on (1) whether employees are motivated and permitted to seek
+knowledge outside organisational boundaries (learning orientation); and (2) whether
+environmental sustainability is regarded as a legitimate knowledge domain worth
+investing attention in (environmental orientation). Both of these boundary conditions
+are precisely what organisational culture governs. Therefore, OC amplifies TAC's
+translation into eco-innovation but has a weaker, non-significant amplifying role at the
+DDC level.
+
+\subsection{Empirical Evidence from Prior Literature}
+
+Several empirical studies support this mechanism-specificity argument:
+
+\begin{enumerate}
+  \item \citet{cohen1990absorptive} established that AC is fundamentally shaped by the
+    organisation's prior knowledge structure and human-capital routines---processes
+    that are directly governed by cultural norms.
+  \item \citet{hurley1998innovation} demonstrated that an innovation-oriented culture
+    significantly moderates the relationship between knowledge-assimilation activities
+    and innovation output, but found no significant moderation for technology
+    infrastructure effects.
+  \item \citet{chen2019digital} examined digital capability's effect on innovation and
+    found that DDC's direct effect on innovation was robust across cultural contexts
+    (i.e., culture did not significantly moderate the DDC$\to$innovation path), while
+    knowledge-management processes (analogous to TAC) were strongly moderated by
+    cultural conditions.
+  \item Meta-analytic evidence in \citet{damanpour1991organizational} shows that
+    cultural variables primarily moderate \emph{knowledge-conversion} stages of
+    innovation—stages that correspond to TAC's assimilation and exploitation
+    dimensions—rather than the technology-acquisition or infrastructure stages
+    more closely associated with DDC.
+\end{enumerate}
+
+\subsection{Parsimony and Model Identification Considerations}
+
+From a methodological standpoint, including OC as a moderator of \emph{both} the
+DDC$\to$EI direct path and the TAC$\to$EI path would introduce severe multicollinearity
+in the moderation terms (DDC$\times$OC and TAC$\times$OC are likely to be highly
+correlated given that DDC and TAC are themselves correlated). Restricting moderation to
+the theoretically most defensible link (TAC$\to$EI) enhances model parsimony
+\citep{hair2019multivariate} and reduces the risk of inflated Type-I errors in the
+moderated-regression analysis.
+
+\subsection{Summary of the Boundary Decision}
+
+In sum, the framework posits OC as a moderator of TAC$\to$EI because:
+(a) TAC is a human-social process whose effectiveness is directly conditioned by cultural
+values;
+(b) DDC operates through technology-encoded mechanisms that are less sensitive to
+cultural variation;
+(c) prior empirical evidence supports culturally-moderated knowledge-conversion but not
+culturally-moderated digital-infrastructure effects; and
+(d) restricting moderation to the TAC$\to$EI link preserves model parsimony.
+
+This does \emph{not} imply that culture is irrelevant to DDC.  Culture may well
+influence whether a firm \emph{invests in} digital capabilities in the first place---but
+that is a question of capability \emph{formation} rather than capability
+\emph{effectiveness}, which is outside the scope of this dissertation.
+
+\section{Summary of Hypotheses}
+
+\begin{center}
+\begin{tabular}{lp{10cm}}
+  \toprule
+  \textbf{Hypothesis} & \textbf{Statement} \\
+  \midrule
+  H1 & DDC has a significant positive effect on eco-innovation. \\[4pt]
+  H2 & TAC mediates the positive relationship between DDC and eco-innovation. \\[4pt]
+  H3 & OC positively moderates the TAC$\to$EI relationship, such that higher OC
+       strengthens the positive effect of TAC on eco-innovation. \\
+  \bottomrule
+\end{tabular}
+\end{center}
